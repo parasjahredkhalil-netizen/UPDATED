@@ -1,0 +1,105 @@
+<?php session_start(); include 'site_config.php'; ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | <?= htmlspecialchars($settings['website_name']) ?></title>
+  <link rel="stylesheet" href="common.css">
+    <?php if (isset($site_css)): ?><style><?= $site_css ?></style><?php endif; ?>
+</head>
+<body>
+  <header>
+    <div class="Logo">
+      <?php if (!empty($settings['logo_path'])): ?>
+        <img src="<?= htmlspecialchars($settings['logo_path']) ?>" alt="<?= htmlspecialchars($settings['website_name']) ?> Logo">
+      <?php endif; ?>
+      <h1><?= htmlspecialchars($settings['website_name']) ?></h1>
+    </div>
+    <nav class="navbar">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="Menu.php">Menu</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="gallery.html" class="active">Gallery</a></li>
+        <li><a href="Visit_us.html">Visit us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+       <a href="cart.php" class="login-btn cart-btn">Cart</a>
+       <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
+        <a href="admin.php" class="login-btn">Admin</a>
+      <?php endif; ?>
+      <?php if (isset($_SESSION['user'])): ?>
+        <a href="profile.php" class="login-btn">Profile</a>
+      <?php else: ?>
+        <a href="login.php" class="login-btn">Log in/register</a>
+      <?php endif; ?>
+    </div>
+  </header>
+  <main>
+    <section>
+      <h1 class="gallery-header">Gallery</h1>
+      <p class="gallery-intro">Explore our vibrant moments captured at Community Bar & Café.</p>
+      <div class="gallery">
+        <img src="graphics/a.jpg" loading="lazy">
+        <img src="graphics/b.jpg" loading="lazy">
+        <img src="graphics/c.jpg" loading="lazy">
+        <img src="graphics/d.jpg" loading="lazy">
+        <img src="graphics/food.jpg" loading="lazy">
+        <img src="graphics/h.jpg" loading="lazy">
+        <img src="graphics/f.jpg" loading="lazy">
+        <img src="graphics/i.jpg" loading="lazy">
+        <img src="graphics/j.jpg" loading="lazy">
+        <img src="graphics/k.jpg" loading="lazy">
+        <img src="graphics/l.jpg" loading="lazy">
+        <img src="graphics/m.jpg" loading="lazy">
+        <img src="graphics/h2.jpg" loading="lazy">
+        <img src="graphics/h1.jpg" loading="lazy">
+        <img src="graphics/h3.jpg" loading="lazy">
+        <img src="graphics/h4.jpg" loading="lazy">
+        <img src="graphics/g.jpg" loading="lazy">
+        <img src="graphics/h5.jpg" loading="lazy">
+        <img src="graphics/h6.jpg" loading="lazy">
+        <img src="graphics/h7.jpg" loading="lazy">
+        <img src="graphics/h8.jpg" loading="lazy">
+        <img src="graphics/h9.jpg" loading="lazy">
+        <img src="graphics/h10.jpg" loading="lazy">
+        <img src="graphics/h11.jpg" loading="lazy">
+        <img src="graphics/h12.jpg" loading="lazy">
+        <img src="graphics/h13.jpg" loading="lazy">
+        <img src="graphics/h14.jpg" loading="lazy">
+        <img src="graphics/h15.jpg" loading="lazy">
+        <img src="graphics/h16.jpg" loading="lazy">
+        <img src="graphics/h17.jpg" loading="lazy">
+        <img src="graphics/h18.jpg" loading="lazy">
+        <img src="graphics/h19.jpg" loading="lazy">
+        <img src="graphics/h20.jpg" loading="lazy">
+        <img src="graphics/h21.jpg" loading="lazy">
+        <img src="graphics/h22.jpg" loading="lazy">
+        <img src="graphics/h23.jpg" loading="lazy">
+        <img src="graphics/h24.jpg" loading="lazy">
+        <img src="graphics/h25.jpg" loading="lazy">
+        <img src="graphics/h26.jpg" loading="lazy">
+        <img src="graphics/h27.jpg" loading="lazy">
+        <img src="graphics/v1.jpg" loading="lazy">
+        <img src="graphics/v2.jpg" loading="lazy">
+        <img src="graphics/v3.jpg" loading="lazy">
+        <img src="graphics/v4.jpg" loading="lazy">
+        <img src="graphics/v5.jpg" loading="lazy">
+        <img src="graphics/v6.jpg" loading="lazy">
+        <img src="graphics/v7.jpg" loading="lazy">
+        <img src="graphics/v8.jpg" loading="lazy">
+        <img src="graphics/v9.jpg" loading="lazy">
+        <img src="graphics/v10.jpg" loading="lazy">
+        <img src="graphics/v11.jpg" loading="lazy">
+        <img src="graphics/v12.jpg" loading="lazy">
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; <?= date('Y') ?> <?= htmlspecialchars($settings['website_name']) ?> | <?= htmlspecialchars($settings['footer_tagline']) ?></p>
+  </footer>
+</body>
+</html>

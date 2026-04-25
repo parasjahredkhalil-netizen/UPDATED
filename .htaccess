@@ -1,0 +1,3 @@
+# Parse .html files as PHP so session-based login/logout display works on static pages
+AddType application/x-httpd-php .html
+AddHandler application/x-httpd-php .html

@@ -1,0 +1,65 @@
+<?php
+session_start();
+include 'site_config.php';
+?>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title><?= htmlspecialchars($settings['website_name']) ?></title>
+  <link rel="stylesheet" href="common.css">
+  <?php if (isset($site_css)): ?><style><?= $site_css ?></style><?php endif; ?>
+</head>
+<body>
+  <header>
+    <div class="Logo">
+      <?php if (!empty($settings['logo_path'])): ?>
+        <img src="<?= htmlspecialchars($settings['logo_path']) ?>" alt="<?= htmlspecialchars($settings['website_name']) ?> Logo">
+      <?php endif; ?>
+      <h1><?= htmlspecialchars($settings['website_name']) ?></h1>
+    </div>
+    <nav class="navbar">
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="Menu.php">Menu</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="Visit_us.html">Visit us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+       <a href="cart.php" class="login-btn cart-btn">Cart</a>
+       <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
+        <a href="admin.php" class="login-btn">Admin</a>
+      <?php endif; ?>
+      <?php if (isset($_SESSION['user'])): ?>
+        <a href="profile.php" class="login-btn">Profile</a>
+      <?php else: ?>
+        <a href="login.php" class="login-btn">Log in/register</a>
+      <?php endif; ?>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <img src="graphics/Open247.jpg" alt="We are Open 24/7" class="hero-banner">
+      <div class="hero-content">
+        <h2><?= htmlspecialchars($settings['hero_title']) ?></h2>
+        <p><?= htmlspecialchars($settings['hero_subtitle']) ?></p>
+      </div>
+      <div class="gallery">
+    <img src="graphics/a.jpg" loading="lazy">
+    <img src="graphics/b.jpg" loading="lazy">
+    <img src="graphics/c.jpg" loading="lazy">
+    <img src="graphics/d.jpg" loading="lazy"> 
+      </div>
+      <div class="hero-content"><a href="<?= htmlspecialchars($settings['hero_button_link']) ?>" class="btn"><?= htmlspecialchars($settings['hero_button_text']) ?></a></div>
+      <img src="<?= htmlspecialchars($settings['hero_image']) ?>" alt="<?= htmlspecialchars($settings['website_name']) ?> Hero Image" class="hero-image">
+    </section>
+  </main>
+  <footer>
+    <p>&copy; <?= date('Y') ?> <?= htmlspecialchars($settings['website_name']) ?> | <?= htmlspecialchars($settings['footer_tagline']) ?></p>
+  </footer>
+</body>
+</html>

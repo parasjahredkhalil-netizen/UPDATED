@@ -1,0 +1,62 @@
+<?php session_start(); include 'site_config.php'; ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visit Us | <?= htmlspecialchars($settings['website_name']) ?></title>
+  <link rel="stylesheet" href="common.css" />
+  <?php if (isset($site_css)): ?><style><?= $site_css ?></style><?php endif; ?>
+</head>
+<body>
+<header>
+    <div class="Logo">
+    <h1><?= htmlspecialchars($settings['website_name']) ?></h1>
+  </div>
+    <nav class="navbar">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="Menu.php">Menu</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="Visit_us.html" class="active">Visit us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+       <a href="cart.php" class="login-btn cart-btn">Cart</a>
+       <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
+        <a href="admin.php" class="login-btn">Admin</a>
+      <?php endif; ?>
+      <?php if (isset($_SESSION['user'])): ?>
+        <a href="profile.php" class="login-btn">Profile</a>
+      <?php else: ?>
+        <a href="login.php" class="login-btn">Log in/register</a>
+      <?php endif; ?>
+    </div>
+  </header>
+  <section class="visit-section">
+    <div class="visit-text">
+      <h1><?= htmlspecialchars($settings['visit_title']) ?></h1>
+      <p><?= htmlspecialchars($settings['visit_address']) ?></p>
+      <a class="google-btn" href="<?= htmlspecialchars($settings['visit_maps_link']) ?>" target="_blank">View on Google Map</a>
+    </div>
+    <div class="visit-images">
+      <?php 
+      $images = array_map('trim', explode(',', $settings['visit_images'])); 
+      foreach ($images as $image): 
+        if (!empty($image)): 
+      ?>
+        <img src="<?= htmlspecialchars($image) ?>" alt="Visit us">
+      <?php 
+        endif; 
+      endforeach; 
+      ?>
+    </div>
+  </section>
+ <footer>
+    <p>&copy; <?= date('Y') ?> <?= htmlspecialchars($settings['website_name']) ?> | <?= htmlspecialchars($settings['footer_tagline']) ?></p>
+ </footer>
+</body>
+</html>
+
